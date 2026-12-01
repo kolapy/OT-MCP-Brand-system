@@ -11,7 +11,8 @@ A modular, zero-plugin, 30 fps OpenText motion graphics & Bento storyboarding sy
 ├── .agents/skills/
 │   ├── ot-brand-motion/         # After Effects animation skill (tokens, catalog, native expressions)
 │   ├── ot-storyboard-bento/     # Figma Bento Storyboard skill + bundled real brand stills & OT Icons lookup
-│   └── interview-cut/           # Project-agnostic multi-cam interview cut, sync, ducking, color & QA skill
+│   ├── interview-cut/           # Project-agnostic multi-cam interview cut, sync, ducking, color & QA skill
+│   └── project-organization/    # Universal disk, Premiere (.prproj), and AE (.aep) folder & bin standard
 ├── Assets/
 │   └── Brand_Footage/           # Minimal collected footage for Corp Brand module (~42 MB total)
 ├── Projects/

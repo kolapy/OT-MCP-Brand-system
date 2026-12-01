@@ -57,8 +57,13 @@ Whenever live-action B-roll cuts over an interview:
    - Always render intros and lower thirds with an alpha-capable output module (`om_template: "High Quality with Alpha"`, ProRes 4444 `yuva444p12le`).
 2. **Verify rendered `.mov` integrity**:
    - Confirm `render_status` returns `state: "done"`, `exit_code: 0`, and `output_exists: true`.
-3. **Avoid Premiere Pro stale-header decode errors**:
-   - Overwriting a `.mov` in place while Premiere Pro has the project open often causes Premiere to hold stale byte offsets and throw frame-decode errors.
-   - Either:
-     - **Option A**: Remind the user to right-click the clip in the Project panel → **Make Offline…** (*Media Files Remain on Disk*) → **Link Media…** (or save, close, and reopen the `.prproj`), OR
-     - **Option B**: Render to a versioned filename (`_v2.mov`) so the user can use **Replace Footage…** cleanly without closing the project.
+3. **Zero-Error Premiere Pro Footage Replacement Workflow (Mandatory When Premiere Is Open)**:
+   - Overwriting a `.mov` in place while Premiere Pro has the project open causes Premiere to read the new file using the old file's cached byte offsets, triggering decode/importer errors.
+   - **Always use the Versioned Render + `relink_media` workflow**:
+     1. Render the updated graphic in AE to a **new versioned filename** (e.g., `Intro_Main_v2.mov`, `Intro_Main_v3.mov`) — never overwrite the open file in place.
+     2. Immediately after `render_status` returns `state: "done"`, call Premiere MCP's `relink_media(projectItemId, newFilePath)` on the existing project item.
+     3. Premiere cleanly switches to the new file with a fresh QuickTime header across every sequence—zero decode errors, zero manual clicks.
+4. **Co-Branded Opening Cards (Side-by-Side Partner Logos)**:
+   - Match **optical height / visual weight** (not raw pixel width!) so neither logo dominates—e.g., if the partner logo has two stacked rows, scale it slightly narrower so its visual height matches the primary brand logo, and align their vertical optical midpoints (`midY`) within `≤2px`.
+   - Center the combined pair with equal gaps on both sides of a subtle translucent vertical divider (`~40%` white), and measure rendered pixel bounds via Python on `preview_frame` before rendering.
+   - If a partner logo contains dark text on a black background, generate a crisp white-text variant (`<LogoName>_white.png`) alongside the original without modifying the original file.
