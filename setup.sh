@@ -2,7 +2,7 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SKILLS=("ot-brand-motion" "ot-storyboard-bento" "interview-cut" "project-organization")
+SKILLS=("ot-brand-motion" "ot-storyboard-bento" "interview-cut" "photo-cull" "project-organization")
 MCP_DIR="${OT_MCP_DIR:-$HOME/mcp-servers}"
 
 INSTALL_ALL_AGENTS=false
@@ -78,12 +78,18 @@ if [[ "$INSTALL_MCPS" == true ]]; then
   fi
   (cd "$MCP_DIR/Adobe_Premiere_Pro_MCP" && npm install && npm run build && npm run setup:mac)
 
+  # Lightroom Classic MCP (Automaat/lightroom-mcp — Lightroom Classic ONLY, not Lightroom CC/Cloud)
+  echo "• Installing Lightroom Classic MCP plug-in (@mskalski/lightroom-mcp)..."
+  npx -y @mskalski/lightroom-mcp install-plugin
+
   echo ""
-  echo "✓ Installed ae-motion and premiere-pro-mcp!"
+  echo "✓ Installed ae-motion, premiere-pro-mcp, and LightroomMCP.lrplugin!"
+  echo "  Note: Lightroom MCP requires Adobe Lightroom Classic ONLY (not Lightroom CC/Cloud)."
+  echo "        Quit & reopen Lightroom Classic (Cmd+Q), then File → Plug-in Manager → Lightroom MCP → Start Server."
 else
   echo ""
-  echo "Tip: Run './setup.sh --install-mcps' to automatically clone, build, and install the"
-  echo "     After Effects (ae-motion) and Premiere Pro (premiere-pro-mcp) MCP servers."
+  echo "Tip: Run './setup.sh --install-mcps' to automatically install the After Effects (ae-motion),"
+  echo "     Premiere Pro (premiere-pro-mcp), and Lightroom Classic (@mskalski/lightroom-mcp) MCPs."
 fi
 
 AE_INDEX="$MCP_DIR/ae-motion/dist/index.js"
@@ -108,12 +114,23 @@ cat <<EOF
         "PREMIERE_TEMP_DIR": "/tmp/premiere-mcp-bridge"
       }
     },
+    "lightroom": {
+      "command": "npx",
+      "args": ["-y", "@mskalski/lightroom-mcp"],
+      "env": {
+        "LIGHTROOM_MCP_TOOLSETS": "all"
+      }
+    },
     "figma": {
       "url": "https://mcp.figma.com/mcp"
     }
   }
 }
 EOF
+echo ""
+echo "Lightroom MCP note (Adobe Lightroom Classic ONLY — not Lightroom CC/Cloud):"
+echo "  • Run 'npx -y @mskalski/lightroom-mcp install-plugin' if you didn't pass --install-mcps."
+echo "  • Fully quit & reopen Lightroom Classic (Cmd+Q), then File → Plug-in Manager → Lightroom MCP → Start Server."
 echo ""
 echo "Figma MCP note:"
 echo "  • Antigravity: Install 'Figma' from Plugins Manager and sign in."

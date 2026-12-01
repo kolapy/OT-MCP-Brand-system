@@ -1,4 +1,4 @@
-# OpenText Motion Brand System (After Effects + Figma + Premiere MCP)
+# OpenText Motion Brand System (After Effects + Figma + Premiere + Lightroom Classic MCP)
 
 A modular, zero-plugin, 30 fps OpenText motion graphics & Bento storyboarding system built on the **Agent Skills open standard** (`.agents/skills/` + `AGENTS.md`). Works across **Antigravity, Claude Code, Cursor, OpenAI Codex, Gemini CLI**, and any MCP-compatible AI client.
 
@@ -12,6 +12,7 @@ A modular, zero-plugin, 30 fps OpenText motion graphics & Bento storyboarding sy
 │   ├── ot-brand-motion/         # After Effects animation skill (tokens, catalog, native expressions)
 │   ├── ot-storyboard-bento/     # Figma Bento Storyboard skill + bundled real brand stills & OT Icons lookup
 │   ├── interview-cut/           # Project-agnostic multi-cam interview cut, sync, ducking, color & QA skill
+│   ├── photo-cull/              # Shoot-agnostic photo culling, grouping, IRE grading & export (Lightroom Classic ONLY)
 │   └── project-organization/    # Universal disk, Premiere (.prproj), and AE (.aep) folder & bin standard
 ├── Assets/
 │   └── Brand_Footage/           # Minimal collected footage for Corp Brand module (~42 MB total)
@@ -54,12 +55,13 @@ cd OT-MCP-Brand-system
 
 ## Required MCP Servers
 
-This workflow uses **three MCP servers**:
+This workflow uses **four MCP servers**:
 
 | MCP Server | Source | Purpose | Install |
 | :--- | :--- | :--- | :--- |
 | **After Effects (`ae-motion`)** | [`dha-aa/ae-motion`](https://github.com/dha-aa/ae-motion) | Control After Effects comps, layers, text, expressions, previews, and renders | `./setup.sh --install-mcps` (or clone + `bash ./scripts/install.sh`, Windows: `./scripts/install.ps1`) |
 | **Premiere Pro (`premiere-pro-mcp`)** | [`hetpatel-11/Adobe_Premiere_Pro_MCP`](https://github.com/hetpatel-11/Adobe_Premiere_Pro_MCP) | Edit sequences, assemble timelines, and bridge B-roll/cuts in Premiere Pro | `./setup.sh --install-mcps` (or clone + `npm install && npm run build && npm run setup:mac`, Windows: `npm run setup:win`) |
+| **Lightroom Classic (`lightroom`)** | [`Automaat/lightroom-mcp`](https://github.com/Automaat/lightroom-mcp) (`@mskalski/lightroom-mcp`) | Cull, group into collections, IRE color-correct, and batch-export shoots (**Adobe Lightroom Classic ONLY** — does not work with Lightroom CC/Cloud) | `./setup.sh --install-mcps` (or `npx -y @mskalski/lightroom-mcp install-plugin`), then restart Lightroom Classic (`Cmd+Q`) → **File → Plug-in Manager → Lightroom MCP → Start Server** |
 | **Figma (`figma`)** | Official Remote MCP (`https://mcp.figma.com/mcp`) | Build Bento storyboards, upload B-roll stills & OT SVGs, and take screenshots | **Antigravity**: Plugins Manager → install **Figma** & sign in<br>**Claude Code**: `claude mcp add --transport http figma https://mcp.figma.com/mcp`<br>**Cursor / Codex**: Add remote HTTP MCP URL `https://mcp.figma.com/mcp` |
 
 ### Required `AE_MCP_ALLOWED_DIRS` Setting
@@ -85,6 +87,7 @@ brew install yt-dlp ffmpeg librsvg
 ## Working in Parallel (Figma vs. After Effects)
 - **Figma MCP (Remote)**: Works **100% headless** via Figma's cloud API—Figma Desktop does **not** need to be open, so you and the agent can work simultaneously.
 - **After Effects (`ae-motion`) & Premiere Pro (`premiere-pro-mcp`)**: Require the Adobe app open with its MCP CEP panel docked (`Window → Extensions → AE Motion MCP` / Premiere MCP panel). You can freely work in other apps while the agent edits in the background, though two people/agents cannot edit two different projects in the same Adobe instance simultaneously.
+- **Lightroom Classic (`lightroom`)**: Works with **Adobe Lightroom Classic only** (not Lightroom CC/Cloud). Requires Lightroom Classic open with **File → Plug-in Manager → Lightroom MCP → Start Server** active (`LIGHTROOM_MCP_TOOLSETS=all` in MCP config to enable Develop/grading tools alongside culling).
 
 ---
 
@@ -94,6 +97,8 @@ brew install yt-dlp ffmpeg librsvg
   > *"Create a 30-second Bento storyboard in Figma for OpenText Content Aviator using B-roll from @opentext and official OT icons."*
 - **Animate in After Effects** (`ot-brand-motion`):
   > *"Animate our approved Figma storyboard in After Effects at 30 fps using the Bento and Corp Brand modules."*
+- **Cull, Grade & Export a Photo Shoot in Lightroom Classic** (`photo-cull`):
+  > *"Group our imported headshots by person, cull blurry or closed-eye shots, apply a natural-match color grade with skin highlights ≤80 IRE, and export into organized folders in `OUTPUT/`."*
 - **Add Brand Elements Inside Any Existing AE Project**:
   > *"Add an OpenText Left Lower Third for 'Jane Doe — VP Engineering' and close with the Sonic Ident."*
   *(The agent automatically imports only the needed standalone `.aep` module from `Projects/Modules/` without closing your open project.)*
