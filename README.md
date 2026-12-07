@@ -13,7 +13,8 @@ A modular, zero-plugin, 30 fps OpenText motion graphics & Bento storyboarding sy
 │   ├── ot-storyboard-bento/     # Figma Bento Storyboard skill + bundled real brand stills & OT Icons lookup
 │   ├── interview-cut/           # Project-agnostic multi-cam interview cut, sync, ducking, color & QA skill
 │   ├── photo-cull/              # Shoot-agnostic photo culling, grouping, IRE grading & export (Lightroom Classic ONLY)
-│   └── project-organization/    # Universal disk, Premiere (.prproj), and AE (.aep) folder & bin standard
+│   ├── project-organization/    # Universal disk, Premiere (.prproj), and AE (.aep) folder & bin standard
+│   └── project-recap/           # End-of-project cleanup, two-bucket audit, and structured RECAP.md generator
 ├── Assets/
 │   └── Brand_Footage/           # Minimal collected footage for Corp Brand module (~42 MB total)
 ├── Projects/
@@ -99,6 +100,8 @@ brew install yt-dlp ffmpeg librsvg
   > *"Animate our approved Figma storyboard in After Effects at 30 fps using the Bento and Corp Brand modules."*
 - **Cull, Grade & Export a Photo Shoot in Lightroom Classic** (`photo-cull`):
   > *"Group our imported headshots by person, cull blurry or closed-eye shots, apply a natural-match color grade with skin highlights ≤80 IRE, and export into organized folders in `OUTPUT/`."*
+- **Wrap Up & Recap a Project** (`project-recap`):
+  > *"We're wrapping up this project—clean up the folders and leave a RECAP.md with where we left off."*
 - **Add Brand Elements Inside Any Existing AE Project**:
   > *"Add an OpenText Left Lower Third for 'Jane Doe — VP Engineering' and close with the Sonic Ident."*
   *(The agent automatically imports only the needed standalone `.aep` module from `Projects/Modules/` without closing your open project.)*
