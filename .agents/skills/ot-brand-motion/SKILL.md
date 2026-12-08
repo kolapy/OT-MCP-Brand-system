@@ -17,6 +17,7 @@ The brand system is organized into **two separate modules** (always filed under 
 2. **Bento Module** (`Bento Base template (converted).aep` / `Projects/Modules/OT_Bento_30fps.aep`) — modular 1-speaker-frame master (`OUTPUT/Bento - MASTER`) plus `Assets/Components/` (`B-Roll Beats`, `Split Text Slides`, `Info Pills`, native vector `Icons`, `Footage Holders`, and `Backgrounds & Borders`).
 
 ## References (Load on Demand)
+- **Visual Asset Catalog (Figma)**: [OT-MCP-Brand-system](https://www.figma.com/design/jvKn3TaWvsC0U0NCpA7CGe) (`fileKey: jvKn3TaWvsC0U0NCpA7CGe`) — visual contact sheet of all 74 real AE renders across `OT_Corp_Brand_30fps.aep` and `OT_Bento_30fps.aep` (`16:9` & `9:16`). Update its per-type contact-sheet rows whenever new template modules are added.
 - [Brand Tokens & Motion DNA](./references/brand-tokens.md) — exact RGB/Hex palette, `Inter` type hierarchy, Bento card geometry, and timing/easing standards.
 - [Template Catalog](./references/template-catalog.md) — comp inventory, controller nulls, checkboxes, sliders, and footage-holder precomps across both modules.
 - [Native AE Expressions](./references/native-expressions.md) — zero-plugin text reveal IN/OUT, responsive `sourceRectAtTime()` auto-sizing, and looping Living Blue/Metal gradient expressions.

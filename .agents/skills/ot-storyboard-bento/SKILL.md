@@ -21,6 +21,7 @@ description: >-
 4. **Name the Exact AE Component in Every Footer**: Every board's footer must state the exact AE comp name and theme (e.g., `Component: Split Copy - 2-Step Flow (Left) | BG: White`) so handoff to `ot-brand-motion` is 1:1 with zero guesswork.
 
 ## References & Bundled Brand Stills (Load on Demand)
+- **Visual Asset Catalog (Figma)**: [OT-MCP-Brand-system](https://www.figma.com/design/jvKn3TaWvsC0U0NCpA7CGe) (`fileKey: jvKn3TaWvsC0U0NCpA7CGe`) — canonical visual contact sheet of all 74 real AE renders (`OT_Corp_Brand_30fps.aep` + `OT_Bento_30fps.aep`, `16:9` & `9:16`). Share with stakeholders or reference to ensure 1:1 fidelity with existing modules.
 - [OT Icons Library Lookup](./references/ot-icons-library.md) — searching `/data/icons-index.json` (10,679 icons) and fetching/recoloring SVGs for Figma and AE.
 - [9x16 Vertical Social Sub-Skill](../ot-brand-motion/references/social-9x16.md) — load **only** when storyboarding a `9x16` vertical social cutdown (social safe zones `220 px` top / `360 px` bottom / `140 px` right, Top/Bottom splits, no `L3`, `3-Up` even stacked rows).
 - **Bundled Official Brand Stills (`./resources/`)** — ALWAYS upload these real renders into Figma via `upload_assets` (`scaleMode: "FILL"`). **NEVER** fake or redraw the OpenText logo with `Inter` text!

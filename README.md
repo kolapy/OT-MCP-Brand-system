@@ -6,6 +6,7 @@ A modular, zero-plugin, 30 fps OpenText video production system for AI agents (A
 
 ## Template Modules (`Projects/Modules/`)
 
+- **Visual Asset Catalog (Figma)**: [OT-MCP-Brand-system](https://www.figma.com/design/jvKn3TaWvsC0U0NCpA7CGe) — full visual contact sheet of all 74 real AE renders across both modules (`16:9` & `9:16`).
 - **`OT_Bento_30fps.aep`** — Dual-aspect (`16:9` + `9:16`) modular Bento video template with live `16x9 → 9x16` text sync (`24` linked comps), master-level `Speaker Reframe` (`Transform`) controls, `HOLD` Living Blue ↔ White auto-theming, `1/2/3/4-Up` + `50-50 Split` B-Roll beats, 6 pure-type Split Text Slides, parented Info Pills, native vector icons, and lightweight looped placeholders (`(Footage)/Placeholder_Footage/`).
 - **`OT_Corp_Brand_30fps.aep`** — Canonical OpenText corporate brand package (`16:9` & `9:16`): `Bumper IN` (`White`, `Blue`, `Black`), `Lower Thirds (L3)`, `Transitions`, `Living Blue` / `Living Metal` backgrounds, and the official 2026 `Sonic Ident` (`STD ident`).
 
