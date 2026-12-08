@@ -101,7 +101,7 @@ Resolve `<REPO_ROOT>` as 3 levels above the symlink-resolved path of this `SKILL
 3. Create a new master assembly comp (`create_comp`, `fps: 30`) or duplicate the target template comp into a working folder.
 4. Customize layers:
    - **Lower Thirds (`L3`)**: Update `Name` and `Title` via `set_text`. **Always append `, OpenText`** to internal speaker titles (e.g., `Chief Executive Officer, OpenText`, `President, Worldwide Sales, OpenText`). Toggle `CTRL` checkboxes (`Double Title`, and `Left Justified` on Right-hand L3s) via `set_property`. Retime reveals by moving layer `in`/`out` or `TR In` / `TR Out` markers—do **not** touch the `BG` `sourceRectAtTime()` expression.
-   - **CTA Bumpers**: Update `CTA Text` / `CTA Text 2` via `set_text`. Keep `scale` and `box_size` intact so the 3D camera rig frames properly.
+   - **CTA Bumpers (`Bumper IN CTA` / `Bumper OUT CTA`) — Exact Text Centering**: Update `CTA Text` / `CTA Text 2` via `set_text` **without ever breaking its native centered Paragraph Box rig**: keep `boxText: true` (`boxTextSize: [4237.93, 2460.21]`, `boxTextPos: [-2104.85, -215.266]`), `CENTER_JUSTIFY`, `Anchor Point [0, 0, 0]`, `Scale [30, 30, 30]`, and `NULL 1` parenting / `Position.x` intact so single-line or multi-line copy stays dead-centered optically beneath the `ot opentext™` lockup across both `16x9` and `9x16`. Never convert to point text or override `box_size`/justification, balance multi-line wraps (zero orphan words), and verify centering via `preview_frame` at `5.5 s`.
    - **Transitions & Idents**: Drop `Transition - Blue/Black/White` across scene cuts; place `STD ident` (with `OpenText_Mnemonic_Final_WAV.wav`) as opener/closer.
 
 ### Workflow 2: Upgrade & Animate a Bento Layout in Brand Style
