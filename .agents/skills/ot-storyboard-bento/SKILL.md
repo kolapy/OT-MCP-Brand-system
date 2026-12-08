@@ -25,9 +25,9 @@ description: >-
 - [OT Icons Library Lookup](./references/ot-icons-library.md) — searching `/data/icons-index.json` (10,679 icons) and fetching/recoloring SVGs for Figma and AE.
 - [9x16 Vertical Social Sub-Skill](../ot-brand-motion/references/social-9x16.md) — load **only** when storyboarding a `9x16` vertical social cutdown (social safe zones `220 px` top / `360 px` bottom / `140 px` right, Top/Bottom splits, no `L3`, `3-Up` even stacked rows).
 - **Bundled Official Brand Stills (`./resources/`)** — ALWAYS upload these real renders into Figma via `upload_assets` (`scaleMode: "FILL"`). **NEVER** fake or redraw the OpenText logo with `Inter` text!
-  - `resources/bumper_in_white.png` — **White logo on Living Blue** (`Bumper IN --WHite` — default for Living Blue Bento / flagship corporate pieces)
-  - `resources/bumper_in_blue.png` — **Blue `ot` tile + white wordmark on Black** (`Bumper IN --BLUE` — dark/cyber/dramatic/tech themes)
-  - `resources/bumper_in_black.png` — **Black logo on White** (`Bumper IN -- Black` — light/clean/editorial themes)
+  - `resources/bumper_in_blue.png` — **Blue `ot` tile + white wordmark on Black** (`Bumper IN --BLUE` — **DEFAULT** for Bento & corporate videos so you never get a muddy blue-to-blue resolve into Living Blue)
+  - `resources/bumper_in_white.png` — **White logo on Living Blue** (`Bumper IN --WHite` — use only with a valid reason, e.g., when transitioning into a non-Blue / White / full-bleed live-action opener)
+  - `resources/bumper_in_black.png` — **Black logo on White** (`Bumper IN -- Black` — use only for light/clean/editorial themes with a valid reason)
   - `resources/sonic_ident_tile.png` — **Real Sonic Ident Part 1** (3D `ot` tile converge from `STD ident`)
   - `resources/sonic_ident_lockup.png` — **Real Sonic Ident Part 2** (final `ot opentext™` lockup from `STD ident`)
 
@@ -38,7 +38,7 @@ description: >-
 Only use frames from this catalog — **nothing outside this list**:
 
 ### 1. Bookends (`OT_Corp_Brand_30fps.aep`)
-- **Intro**: `Bumper IN` (`White` / `Blue` / `Black` — upload real still from `resources/`). *(Optional on standalone `9x16` social cutdowns; lead with a `1.5–2.0 s` hook instead.)*
+- **Intro**: `Bumper IN` (**Default: `Blue` = Black BG** via `resources/bumper_in_blue.png` to avoid a blue-to-blue resolve into Living Blue; use `White` or `Black` only when there is a valid reason). *(Optional on standalone `9x16` social cutdowns; lead with a `1.5–2.0 s` hook instead.)*
 - **Outro**: `STD ident` (Sonic Ident — upload `resources/sonic_ident_tile.png` and/or `resources/sonic_ident_lockup.png`).
 
 ### 2. Speaker Full-Screen & Theme Bridges (`Bento - MASTER`)
