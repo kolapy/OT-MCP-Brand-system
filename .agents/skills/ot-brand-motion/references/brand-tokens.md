@@ -35,7 +35,7 @@ Driven procedurally on `NEW Lving Metal`:
 
 ## 2. Typography (`Inter`)
 
-Always use the **`Inter`** family (replace `MyriadPro-Regular` in Bento skeletons):
+Always use the **`Inter`** family (replace `MyriadPro-Regular` in Bento skeletons). **Global Zero-Orphan Rule**: Never leave a single word stranded alone on its own line in any multi-line text block (headlines, body copy, pull-quotes, CTA bumpers, lower thirds, or info pills) — rebalance wraps to 2+ words per line via manual line breaks, box width, or subtle font-size/leading adjustments.
 
 | Role | Font | 16:9 Size (`1080p`) | Leading | Color | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -87,7 +87,13 @@ Consistent geometry for `1920×1080` (`30 fps`, `180°` motion blur):
   3. **Living Backgrounds**: Continuous subtle drift (`loopOut("cycle")` on `4-Color Gradient` points + `Turbulent Displace` evolution) so holds never feel dead/frozen.
 - **Pacing & Easing**:
   - First motion starts within `0.15–0.33 s`.
-  - **Unified Bento Card / Matte / Border Curve**: Exact **`ease_out 61% / ease_in 60%`** across ALL Bento matte, `Border_MATTE`, `Footage Holder - Primary` scale, and B-Roll bay IN & OUT transitions (`0.55–0.65 s`); use `HOLD` keyframes for off-screen resets.
+  - **Unified Bento Card / Matte / Border Curve**: Exact **`ease_out 61% / ease_in 60%`** across ALL Bento matte, `Border_MATTE`, `Footage Holder - Primary` scale, and B-Roll bay IN & OUT transitions (`0.55–0.80 s`); use `HOLD` keyframes for off-screen resets and hidden full-frame BG swaps.
+  - **Organic `6-Frame` (`0.20 s`) Overlap Keying (Speaker `MATTE` + `Footage Holder - Primary`)**:
+    - **Frame In → Full-Bleed (Label `11` / Orange)**: Start `MATTE Size` + `Primary Scale` expansion **`6 frames` (`0.20 s`) BEFORE** `MATTE Position` finishes rising (e.g., `Pos 0.00 → 0.80 s`, `Size/Scale 0.60 → 1.40 s`) so the rise blooms continuously into full-bleed with zero robotic pause.
+    - **Full-Bleed → Frame Out (Label `11` / Orange)**: Start `MATTE Position` dropping off-bottom **`6 frames` (`0.20 s`) BEFORE** `MATTE Size` + `Primary Scale` finish contracting (e.g., `Size/Scale 82.70 → 83.40 s`, `Pos 83.20 → 84.10 s`).
+    - **Full-Bleed ↔ Split (Label `9` / Green)**: Move `MATTE Position`, `MATTE Size`, and `Primary Scale` locked 1-to-1 over **`0.80 s` (`24 frames`)**.
+    - **B-Roll Conveyor Moves & Off-Screen `HOLD` Resets (Label `0` / Default)**: `0.60–0.65 s` lift/rise moves with outgoing `HOLD` on off-screen resets.
+    - Apply functional keyframe label colors via `prop.setLabelAtKey(k, labelIndex)` in `run_jsx` (`11` = Orange, `9` = Green, `0` = Default).
   - **Parented Info Pill Timing**: Start each bay's `Info Pill` **1 frame after its bay finishes landing** (`~0.57–1.13 s`), with pill hold extended so outro begins *after* bay lift-off (pills ride up 100% solid with their card and still preserve Responsive Design – Time Protected Regions).
   - `4-Up` quadrant stagger: `0.18 s` between bays (`0.55 s` slide-up).
   - Split text exits: reverse-staggered (lowest rows/attribution exit first, headline exits last), with **Responsive Design – Time Protected Regions** synced via `Update Markers From Source` on nested layers.

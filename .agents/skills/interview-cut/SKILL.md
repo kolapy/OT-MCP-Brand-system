@@ -37,8 +37,8 @@ This skill is intentionally **not tied to any single brand, client, or project**
    - Every newly inserted or replaced camera clip must immediately receive the exact matching `Lumetri Color` parameters of that camera angle.
    - Audit all live-action B-roll cutaways against the A-cam interview using Rec.709 luma scopes and RGB balance so peak highlights sit cleanly around **`80 IRE`** (`79–82 IRE`), midtones/shadows match A-cam density, and skin tones / white balance match A-cam without cool fluorescent casts.
 5. **Zero Orphan Words & Balanced Title/Quote Hierarchy**:
-   - Never leave a single word stranded on its own line in an intro bumper, title card, split body copy, or pull-quote.
-   - Fix by either slightly reducing font size + leading (preserving `box_size` and 3D framing) or inserting a balanced manual line break (2+ words per line). Keep eyebrow-to-quote staggers tight (`0.25–0.35 s`) and leave `55–65 px` clearance between a quote's closing line and `— Speaker Name`. Visually inspect via `preview_frame` before rendering.
+   - Never leave a single word stranded alone on its own line in **any** multi-line text block (intro bumper, title card, split headline/body copy, pull-quote, info pill, or social caption).
+   - Fix by either slightly reducing font size + leading (preserving `box_size` and 3D framing), adjusting container width, or inserting a balanced manual line break (minimum 2+ words per line). Visually inspect via `preview_frame` before rendering.
 6. **Clean, Consistent Titles & Lower Thirds**:
    - Keep intro copy minimal and uniform across a series (no stray prefixes/suffixes unless explicitly requested).
    - Verify full speaker names, roles, and company names before rendering lower thirds—never leave first-name-only or company-only placeholders.
