@@ -47,19 +47,20 @@ To slip an out-of-sync `A3` (Cam B audio) clip in place without shifting its tim
 
 ---
 
-## 2. Zero-Jump-Cut Editorial Rules
+## 2. Continuous V2-Over-V1 & Zero-Jump-Cut Editorial Rules
 
-1. **Every `V1` cut must switch cameras**:
-   - If `V1[i-1]` ends on Cam A and `V1[i]` starts on Cam A, place or extend a synced Cam B clip on `V2` so the viewer transitions `Cam B → Cam A` (B ends right on the cut) or `Cam A → Cam B` (B starts right on the cut).
-2. **Prefer extending existing `V2` clips**:
-   - If an existing `V2` clip ends within ~2–3 seconds before a `V1` cut (or starts shortly after), **extend that clip in place** using `trim_clip(clipId, duration=...)` rather than inserting a new clip.
-   - Extending preserves the clip's existing `Lumetri Color` grade and avoids touching any audio track.
+1. **Lay Continuous Synced Cam B on `V2` Over Every `V1` Segment (Disable — Never Delete!)**:
+   - Place full-length, waveform-synced Cam B strips continuously on `V2` directly over **every** Cam A segment on `V1` (including the opening shot).
+   - **Before calling `add_to_timeline_batch(..., linkAudio=False)`**, **LOCK all existing audio tracks (`lock_track`)** so Premiere cannot temporarily overwrite music beds (`A2`) or dialogue (`A1`) before removing Cam B's linked audio.
+   - **Immediately after placing high-res (`4K` / `4096×2160`) footage onto a `1080p` sequence**, set `Motion → Scale = 50%` (via `set_clip_properties_batch`) and apply the matching `Lumetri Color` grade to the full continuous strips **before** razoring so every resulting slice inherits the exact scale and grade.
+   - To reveal Cam A on `V1`, **razor `V2` at cut boundaries (with audio tracks locked!) and call `enable_disable_clip(..., enabled=False)`** — **NEVER delete `V2` clips**. The editor can always toggle any B-cam shot back on (`Shift+E`) without losing sync.
+2. **Every `V1` cut must switch cameras (`A → B` or `B → A`)**:
+   - Check the **`enabled` state** (`get_clip_properties`) of the `V2` clips immediately before and after every `V1` edit point.
+   - If both sides of a `V1` cut have `V2` disabled (`A → A`), it is an exposed **jump cut** — enable `V2` on one side of the cut so the viewer transitions cleanly `B → A` or `A → B`.
+   - Never rely on `list_sequence_tracks` presence alone when `V2` uses disable-instead-of-delete: a disabled `V2` clip still appears in `list_sequence_tracks`, so always verify `enabled: true/false` via `get_clip_properties` on boundary clips.
 3. **Eliminate 1-frame flashes and 1-frame gaps**:
-   - If `V2` ends 1 frame (`0.033s` at 29.97fps or `0.042s` at 23.976fps) before a `V1` cut, extend `V2` by that exact 1 frame so it lands squarely on the cut.
-   - If a 1-frame black gap exists between `V1[i-1]` and `V1[i]`, cover the gap with a synced `V2` Cam B shot starting at `V1[i-1].endTime`.
-4. **Watch out for `linkAudio: false` side effects**:
-   - When placing new video-only `V2` clips via `add_to_timeline_batch(..., linkAudio=False)` at the **exact same start timestamp** as an existing `A3` clip, Premiere MCP's unlinked-audio cleanup may also remove the existing `A3` clip starting at that timestamp.
-   - **Always** run `list_sequence_tracks` immediately after any `add_to_timeline_batch` call to confirm `A1` and `A3` clip counts are intact.
+   - If `V2` ends 1 frame (`0.033s` at 29.97/30fps or `0.042s` at 23.976fps) before a `V1` cut, extend `V2` by that exact 1 frame so it lands squarely on the cut.
+   - If a 1-frame black gap exists between `V1[i-1]` and `V1[i]`, ensure an enabled synced `V2` Cam B shot covers the boundary.
 
 ---
 
