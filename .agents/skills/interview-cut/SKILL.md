@@ -27,9 +27,10 @@ This skill is intentionally **not tied to any single brand, client, or project**
    - Never leave a same-camera cut (`A → A` or `B → B`) exposed on a talking-head edit.
    - Every editorial cut on `V1` must switch cameras (`A → B` or `B → A`), or on single-camera interviews be cleanly covered by a B-roll cutaway, with zero 1-frame flashes and zero 1-frame gaps.
    - Prefer **extending an existing adjacent B-cam clip** (`trim_clip` with `duration`) over inserting a fresh clip—this automatically preserves its color grade, sync, and avoids disturbing audio tracks.
-2. **Per-Segment Audio Sync (Never Assume One Global Offset)**:
-   - Concatenated or multi-take camera reels frequently have different A/B sync offsets in different sections.
-   - Always measure acoustic sync (via audio cross-correlation) **per edited segment** before locking B-cam video or audio.
+2. **Continuous V2-Over-V1 Waveform-Synced Assembly (Peel-Away Workflow)**:
+   - **Never place isolated, disconnected B-cam fragments on `V2`**. Instead, lay **Cam B continuously on `V2` directly on top of every Cam A segment on `V1`**, synced precisely via audio waveform cross-correlation (keeping Cam A's master audio on `A1` and muting/omitting duplicate Cam B audio unless needed for separate-mic ducking).
+   - Once `V2` (Cam B) and `V1` (Cam A) are locked in waveform sync across the entire segment, **peel away (cut/delete or disable) Cam B on `V2`** wherever you want to show Cam A. This keeps both angles permanently locked in sync and makes trimming or adjusting cut points effortless.
+   - **Per-Segment Sync Check (Never Assume One Global Offset)**: Concatenated or multi-take camera reels frequently have mid-reel sync jumps (e.g., `+2.0s` / `60+` frames after a camera stop/start). Always measure acoustic cross-correlation **per edited segment** (and across multiple windows of the raw reel) before placing `V2`.
 3. **Zero Audio Doubling & LUFS-Calibrated Dialogue-First Mix**:
    - When multiple camera tracks carry live mics (e.g., host on `A1`, guest on `A3`), never leave both tracks sitting flat at `0 dB`. Apply complementary speaker ducking (`+6 dB` active / `-18 dB` ducked, `0.2s` ramps) so only the active mic is hot at any moment.
    - Measure both dialogue and background music integrated loudness (`ffmpeg -vn -af ebur128`) before setting dB levels: gain-stage dialogue to **`-20` to `-18 LUFS`** (True Peak `<= -1.5 dBFS`) and duck music under active speech to **`-40` to `-44 LUFS`** (**`20–24 LU` below speech**). Never rely on a blind `-20/-22 dB` cut on hot `-9` to `-11 LUFS` stock music masters.
