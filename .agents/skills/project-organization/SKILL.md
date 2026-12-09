@@ -53,6 +53,7 @@ Keep the Premiere Project panel strictly organized under **only two top-level bi
 ```
 
 ### Premiere Rules
+- **Start new Premiere projects from `OT MASTERS Template`**: Copy `/Users/grjohns/Library/CloudStorage/OneDrive-OpenText/Animated Asset Library/_OT templates/OT MASTERS Template/OT MASTERS Template - 2026.prproj` (or `OT MASTERS Template - Clean.prproj`) into `Projects/` and rename it `Video<ID> - <Client> - PR.prproj`. Respect its labeled audio tracks and 8-channel submix routing (`DIA1`/`DIA2` → `DIA-Sub` Ch 3–4, `MUS1`/`MUS2` → `MUS-Sub` Ch 5–6, `SFX1`–`SFX3`/`BG` → `SFX-BG--SUB` Ch 7–8, all sent to `STERO MASTER` Ch 1–2) and apply a **`-3 dB` Hard Limiter** on the overall mix in the Audio Track Mixer.
 - Always pass `binName` when calling `import_media` so new assets land directly inside the right numbered `Assets/0X_*` bin instead of root.
 - Keep **all** final deliverable sequences inside `OUTPUT/`.
 - When updating an AE graphic in `Assets/02_Renders/`, use `relink_media(projectItemId, "<path>_v2.mov")` so the existing project item stays in `02_Renders/` and updates every sequence cleanly without decode errors.
