@@ -44,7 +44,7 @@ Available in both **`OUTPUT - 16x9/`** (`1920x1080`) and **`OUTPUT - 9x16/`** (`
 ### Simple Bumpers & CTA Bumpers (`Simple Bumpers/IN/` and `OUT/`)
 - **Themes**: `Black`, `Blue`, `White` (both `IN` and `OUT`, in `16x9` and `9x16`). Note: `Bumper IN CTA-- Blue - 16x9` has a **Black Solid** background with the Blue/White OpenText logo; `White` has Living Blue background; `Black` has light/white background.
 - **CTA Variants (`IN/CTA/` and `OUT/CTA/`)**:
-  - Editable layer: `CTA Text` (IN) or `CTA Text 2` (OUT) — native `TR In` text reveal, 3D layer linked to `Cam Control` camera rig + `V2.5 -Blue/Black/White` logo precomp. Supports multi-line styled ranges via `set_text` (e.g., `Inter-Bold` 290 px headline + `Inter-Regular` 210 px subtitle).
+  - Editable layer: `CTA Text` (IN) or `CTA Text 2` (OUT) — native `TR In` text reveal, 3D Paragraph Box Text (`boxText: true`, `boxTextSize: [4237.93, 2460.21]`, `boxTextPos: [-2104.85, -215.266]`, `CENTER_JUSTIFY`, `Anchor [0, 0, 0]`, `Scale [30, 30, 30]`) linked to `NULL 1` + `Cam Control` camera rig + `V2.5 -Blue/Black/White` logo precomp. Always preserve `boxText`, `boxTextPos`, `boxTextSize`, `CENTER_JUSTIFY`, `Anchor`, `Scale`, and `Position.x` so text stays perfectly centered optically beneath the OpenText logo; supports multi-line styled ranges via `set_text` (e.g., `Inter-Bold` 290 px headline + `Inter-Regular` 210 px subtitle).
   - **Alpha Wipe-Out (`IN/CTA`)**: `9.03s` total duration; circular `"O"` silhouette-alpha wipe runs from **`7.80s` to `9.03s`** (`1.23s`). Render with `om_template: "High Quality with Alpha"` (ProRes 4444) and place on an upper track at `0.00s` with main footage starting at `7.80s` so the `"O"` wipes cleanly into the opening shot.
 
 ### Transitions (`Transition/`)
